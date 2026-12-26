@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>고음질 차트 플레이어 — 업데이트 및 주소 이전 안내</title>
+  <script>
+    (function () {
+      var TARGET_BASE = "https://hq-player.pages.dev/";
+      var APK_URL = "https://hq-player.pages.dev/hq-player.apk?v=1.0.8";
+      var suffix = (window.location.search || "") + (window.location.hash || "");
+      var targetUrl = TARGET_BASE + suffix;
+      var bridge = window.AndroidPlayerBridge || null;
+      var appVersionCode = 0;
+      var appVersionName = "";
+      if (bridge) {
+        try {
+          if (typeof bridge.getAppVersionCode === "function") {
+            appVersionCode = Number(bridge.getAppVersionCode()) || 1;
+          } else {
+            appVersionCode = 1;
+          }
+        } catch (_) {
+          appVersionCode = 1;
+        }
+        try {
+          if (typeof bridge.getAppVersionName === "function") {
+            appVersionName = String(bridge.getAppVersionName() || "");
+          }
+        } catch (_) {}
+      }
+      window.__HQ_BRIDGE_STATE__ = {
+        isLegacyApp: Boolean(bridge) && appVersionCode < 9,
+        appVersionCode: appVersionCode,
+        appVersionName: appVersionName,
+        targetUrl: targetUrl,
+        apkUrl: APK_URL
+      };
+      if (!window.__HQ_BRIDGE_STATE__.isLegacyApp) {
+        window.location.replace(targetUrl);
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1115;
+      --card: #181b22;
+      --border: #2a3140;
+      --text: #f2f4f7;
+      --muted: #98a2b3;
+      --accent: #00d344;
+      --accent-text: #06210f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 211, 68, 0.14);
+      border: 1px solid rgba(0, 211, 68, 0.45);
+      color: #4ade80;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    p strong, code {
+      color: var(--text);
+    }
+    code {
+      background: #232936;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12.5px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #232936;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .hint {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span id="version-badge" class="badge">구버전 Android 앱 감지</span>
+    <h1>도메인 이전 및 v1.0.8 필수 업데이트 안내</h1>
+    <p>
+      고음질 차트 플레이어 웹 주소가 <code>https://hq-player.pages.dev/</code>로 이전되었습니다.
+    </p>
+    <p>
+      현재 설치된 앱은 이전 주소를 사용하고 있어 계속 재생하려면 <strong>v1.0.8</strong>로 1회 업데이트해 주세요. 패키지명과 서명키가 동일하므로 <strong>기존 앱을 지우지 않고 덮어쓰기 업데이트</strong>되며 배터리 백그라운드 제한 해제 설정도 그대로 유지됩니다.
+    </p>
+    <div class="actions">
+      <a id="apk-btn" class="btn btn-primary" href="https://hq-player.pages.dev/hq-player.apk?v=1.0.8">새 버전 (v1.0.8) 다운로드 · 업데이트</a>
+      <a id="web-btn" class="btn" href="https://hq-player.pages.dev/">웹 브라우저에서 바로 열기</a>
+    </div>
+    <p class="hint">
+      다운로드가 완료되면 알림창의 <code>hq-player.apk</code>를 눌러 설치해 주세요. 업데이트 후에는 새 주소로 자동 실행됩니다.
+    </p>
+  </main>
+  <script>
+    (function () {
+      var state = window.__HQ_BRIDGE_STATE__ || {
+        targetUrl: "https://hq-player.pages.dev/",
+        apkUrl: "https://hq-player.pages.dev/hq-player.apk?v=1.0.8",
+        appVersionName: ""
+      };
+      var badgeEl = document.getElementById("version-badge");
+      if (badgeEl && state.appVersionName) {
+        badgeEl.textContent = "현재 앱 버전: v" + state.appVersionName.replace(/^v/i, "");
+      }
+      var apkBtn = document.getElementById("apk-btn");
+      var webBtn = document.getElementById("web-btn");
+      if (apkBtn) {
+        apkBtn.setAttribute("href", state.apkUrl);
+        apkBtn.addEventListener("click", function (e) {
+          var b = window.AndroidPlayerBridge;
+          if (b && typeof b.openExternalDownload === "function") {
+            e.preventDefault();
+            b.openExternalDownload(state.apkUrl);
+          }
+        });
+      }
+      if (webBtn) {
+        webBtn.setAttribute("href", state.targetUrl);
+        webBtn.addEventListener("click", function (e) {
+          var b = window.AndroidPlayerBridge;
+          if (b && typeof b.openExternalDownload === "function") {
+            e.preventDefault();
+            b.openExternalDownload(state.targetUrl);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
